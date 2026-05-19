@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #111;
+      width: 280px;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e60023;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: #fff5f5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #555;
+    }
+    .stat strong {
+      font-size: 22px;
+      color: #e60023;
+      display: block;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
+    }
+    .toggle-row:last-of-type { border-bottom: none; }
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ddd;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 14px; height: 14px;
+      left: 3px; bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    input:checked + .slider { background: #e60023; }
+    input:checked + .slider::before { transform: translateX(16px); }
+
+    .keyword-section { margin-top: 14px; }
+    .keyword-input-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: #e60023; }
+    button {
+      background: #e60023;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #cc001f; }
+    .keywords-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .keyword-tag {
+      background: #f0f0f0;
+      border-radius: 20px;
+      padding: 3px 8px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .keyword-tag .remove {
+      cursor: pointer;
+      color: #999;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .keyword-tag .remove:hover { color: #e60023; }
+  </style>
+</head>
+<body>
+  <h1>Pinterest Declutter</h1>
+  <p class="subtitle">Your feed, your rules.</p>
+
+  <div class="stat">
+    <strong id="blocked-count">0</strong>
+    pins blocked this session
+  </div>
+
+  <div class="section-label">Block Types</div>
+
+  <div class="toggle-row">
+    <span>Promoted pins</span>
+    <label class="toggle">
+      <input type="checkbox" id="blockPromoted" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="toggle-row">
+    <span>Shopping pins</span>
+    <label class="toggle">
+      <input type="checkbox" id="blockShopping" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="toggle-row">
+    <span>Suggested / related feeds</span>
+    <label class="toggle">
+      <input type="checkbox" id="blockSuggested" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="keyword-section">
+    <div class="section-label" style="margin-top:4px;">Block by keyword</div>
+    <div class="keyword-input-row">
+      <input type="text" id="keyword-input" placeholder="e.g. skincare, diet..." />
+      <button id="add-keyword">Add</button>
+    </div>
+    <div class="keywords-list" id="keywords-list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
