@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Pinterest Declutter",
+  "name": "Enjoyable Pinterest",
   "version": "1.0",
-  "description": "Block promoted pins, ads, and other junk from Pinterest.",
+  "description": "Get off my board.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.pinterest.com/*"],
   "content_scripts": [

@@ -1,4 +1,6 @@
-# Pinterest Declutter
+# Enjoyable Pinterest
+
+*Get off my board.*
 
 A Chrome extension that removes promoted pins, shopping ads, and suggested content from Pinterest. Fully customizable.
 
